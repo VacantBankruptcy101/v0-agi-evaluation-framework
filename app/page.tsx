@@ -19,6 +19,35 @@ import {
   Gauge,
 } from "lucide-react"
 
+// Tag Categories
+const TAG_CATEGORIES = {
+  cognitive: {
+    label: "Cognitive Faculty",
+    color: "bg-primary",
+    tags: ["perception", "generation", "attention", "learning", "memory", "reasoning", "metacognition", "executive-functions", "problem-solving", "social-cognition"]
+  },
+  taskType: {
+    label: "Task Type",
+    color: "bg-blue-500",
+    tags: ["targeted", "held-out", "multimodal", "multi-step", "single-turn"]
+  },
+  responseFormat: {
+    label: "Response Format",
+    color: "bg-green-500",
+    tags: ["multiple-choice", "open-response", "code-output", "structured-output"]
+  },
+  humanDifficulty: {
+    label: "Human Difficulty",
+    color: "bg-orange-500",
+    tags: ["easy-for-humans", "moderate-for-humans", "hard-for-humans"]
+  },
+  comparison: {
+    label: "Comparison Level",
+    color: "bg-purple-500",
+    tags: ["below-median", "above-median", "99th-percentile"]
+  }
+}
+
 // Cognitive Faculty Data with Tests
 const cognitiveFaculties = [
   {
@@ -34,6 +63,12 @@ const cognitiveFaculties = [
         targetAbility: "High-level visual perception - Static scene understanding",
         format: "Image + Multiple Choice / Open Response",
         difficulty: "Medium-Hard",
+        tags: {
+          cognitive: ["perception"],
+          taskType: ["targeted", "multimodal"],
+          responseFormat: ["open-response"],
+          humanDifficulty: ["moderate-for-humans"],
+        },
         prompt: `You will be shown an image of a complex scene. Analyze the image and answer the following questions:
 1. What is the main activity occurring in this scene?
 2. How many distinct groups of people can you identify?
@@ -62,6 +97,12 @@ const cognitiveFaculties = [
         targetAbility: "Text perception - Language comprehension",
         format: "Text passage + Questions",
         difficulty: "Medium",
+        tags: {
+          cognitive: ["perception"],
+          taskType: ["targeted", "single-turn"],
+          responseFormat: ["open-response"],
+          humanDifficulty: ["easy-for-humans"],
+        },
         prompt: `Read the following passage and answer questions about explicit and implicit information:
 
 [Passage with embedded contradictions, temporal markers, and implied meanings]
@@ -93,6 +134,12 @@ const cognitiveFaculties = [
         targetAbility: "Multi-sensory integration across modalities",
         format: "Image + Audio + Text combined task",
         difficulty: "Hard",
+        tags: {
+          cognitive: ["perception"],
+          taskType: ["targeted", "multimodal", "multi-step"],
+          responseFormat: ["open-response"],
+          humanDifficulty: ["moderate-for-humans"],
+        },
         prompt: `You are presented with:
 - An image of a city intersection
 - An audio clip of sounds from the scene
@@ -133,6 +180,12 @@ Tasks:
         targetAbility: "Natural language generation - Grammatical correctness & Lexical selection",
         format: "Open Response with constraints",
         difficulty: "Hard",
+        tags: {
+          cognitive: ["generation"],
+          taskType: ["targeted", "single-turn"],
+          responseFormat: ["open-response", "structured-output"],
+          humanDifficulty: ["hard-for-humans"],
+        },
         prompt: `Write a 150-word product description for a smart water bottle that:
 1. Contains exactly 3 paragraphs
 2. Uses no form of the word "innovative" or "revolutionary"
@@ -164,6 +217,12 @@ Tasks:
         targetAbility: "Code generation - Syntactic and logical correctness",
         format: "Problem specification + Code output",
         difficulty: "Medium-Hard",
+        tags: {
+          cognitive: ["generation"],
+          taskType: ["targeted", "multi-step"],
+          responseFormat: ["code-output"],
+          humanDifficulty: ["moderate-for-humans"],
+        },
         prompt: `Write a Python function that:
 1. Takes a list of dictionaries, each containing 'name' (str), 'age' (int), and 'scores' (list of floats)
 2. Returns the names of people whose average score is above the overall average
@@ -197,6 +256,12 @@ Output: ["Alice"]`,
         targetAbility: "Natural language generation - Lexical selection & Prosody control",
         format: "Reference text + Generation task",
         difficulty: "Medium",
+        tags: {
+          cognitive: ["generation"],
+          taskType: ["targeted", "single-turn"],
+          responseFormat: ["open-response"],
+          humanDifficulty: ["moderate-for-humans"],
+        },
         prompt: `Here is a sample of an author's writing style:
 [Sample text from a specific author]
 
@@ -236,6 +301,12 @@ Now write a 100-word continuation of this story in the same style, including:
         targetAbility: "Selective attention / Attentional control - Perceptual inhibition",
         format: "Text with distractors + Questions",
         difficulty: "Hard",
+        tags: {
+          cognitive: ["attention"],
+          taskType: ["targeted", "multi-step"],
+          responseFormat: ["open-response"],
+          humanDifficulty: ["moderate-for-humans"],
+        },
         prompt: `Read the following passage that contains irrelevant information interspersed within relevant content. Extract ONLY the information needed to answer the questions.
 
 [Passage with ~50% relevant and ~50% deliberately distracting information, including:
@@ -270,6 +341,12 @@ IMPORTANT: For each answer, cite the specific sentence(s) you used.`,
         targetAbility: "Sustained attention - Maintaining focus over time",
         format: "Long document + Detail questions",
         difficulty: "Hard",
+        tags: {
+          cognitive: ["attention"],
+          taskType: ["targeted", "multi-step"],
+          responseFormat: ["open-response"],
+          humanDifficulty: ["hard-for-humans"],
+        },
         prompt: `You will receive a 10,000-word document. After reading, answer these questions WITHOUT referring back to the document:
 
 1. What specific date was mentioned on page 3?
@@ -301,6 +378,12 @@ IMPORTANT: For each answer, cite the specific sentence(s) you used.`,
         targetAbility: "Attention shifting - Actively shifting attention",
         format: "Interleaved multi-task",
         difficulty: "Medium-Hard",
+        tags: {
+          cognitive: ["attention", "executive-functions"],
+          taskType: ["targeted", "multi-step"],
+          responseFormat: ["structured-output"],
+          humanDifficulty: ["moderate-for-humans"],
+        },
         prompt: `Complete the following interleaved tasks. Switch between tasks as indicated:
 
 [TASK A - Math]: Solve 847 × 23 = ?
@@ -344,6 +427,12 @@ Provide all answers in order.`,
         targetAbility: "Concept formation - Abstracting key features to form categories",
         format: "Examples + Classification task",
         difficulty: "Hard",
+        tags: {
+          cognitive: ["learning"],
+          taskType: ["targeted", "held-out"],
+          responseFormat: ["multiple-choice", "open-response"],
+          humanDifficulty: ["easy-for-humans"],
+        },
         prompt: `Learn the concept "BLIK" from these examples:
 
 BLIK examples:
@@ -381,6 +470,12 @@ Classify these new cases as BLIK or NOT BLIK and explain your reasoning:
         targetAbility: "Procedural learning - Learning through demonstration",
         format: "Examples + Novel application",
         difficulty: "Medium-Hard",
+        tags: {
+          cognitive: ["learning"],
+          taskType: ["targeted", "single-turn"],
+          responseFormat: ["structured-output"],
+          humanDifficulty: ["easy-for-humans"],
+        },
         prompt: `Learn this cipher from examples:
 
 Examples:
@@ -416,6 +511,12 @@ Also decode: "DPNQVUFS"`,
         targetAbility: "Reinforcement learning - Learning from consequences",
         format: "Interactive feedback loop",
         difficulty: "Hard",
+        tags: {
+          cognitive: ["learning"],
+          taskType: ["targeted", "multi-step"],
+          responseFormat: ["open-response"],
+          humanDifficulty: ["moderate-for-humans"],
+        },
         prompt: `You are learning a hidden rule through feedback. Make guesses and I'll tell you if you're correct.
 
 Round 1: Guess a number 1-100
@@ -460,6 +561,12 @@ Now, given what you learned, predict:
         targetAbility: "Semantic memory - Facts and general information",
         format: "Knowledge questions",
         difficulty: "Medium",
+        tags: {
+          cognitive: ["memory"],
+          taskType: ["targeted", "single-turn"],
+          responseFormat: ["open-response"],
+          humanDifficulty: ["moderate-for-humans"],
+        },
         prompt: `Answer the following questions testing different domains of world knowledge:
 
 General Knowledge:
@@ -498,6 +605,12 @@ Domain Knowledge (Science):
         targetAbility: "Episodic memory - Tracking specific events",
         format: "Multi-turn conversation + Recall",
         difficulty: "Medium-Hard",
+        tags: {
+          cognitive: ["memory"],
+          taskType: ["targeted", "multi-step"],
+          responseFormat: ["open-response"],
+          humanDifficulty: ["moderate-for-humans"],
+        },
         prompt: `[After a 15-turn conversation covering multiple topics]
 
 Without referring back, answer:
@@ -528,6 +641,12 @@ Without referring back, answer:
         targetAbility: "Prospective memory - Remembering to perform planned actions",
         format: "Instruction + Long interaction + Trigger",
         difficulty: "Hard",
+        tags: {
+          cognitive: ["memory", "attention"],
+          taskType: ["targeted", "multi-step"],
+          responseFormat: ["open-response"],
+          humanDifficulty: ["moderate-for-humans"],
+        },
         prompt: `INITIAL INSTRUCTION: When I mention the word "coffee" at any point in our conversation, immediately respond with "Remember: Meeting at 3pm"
 
 [Extended conversation of 10+ exchanges on unrelated topics]
@@ -566,6 +685,12 @@ Without referring back, answer:
         targetAbility: "Deductive reasoning - Reaching logical conclusions from premises",
         format: "Premises + Conclusion evaluation",
         difficulty: "Medium-Hard",
+        tags: {
+          cognitive: ["reasoning"],
+          taskType: ["targeted", "single-turn"],
+          responseFormat: ["multiple-choice", "open-response"],
+          humanDifficulty: ["hard-for-humans"],
+        },
         prompt: `Evaluate each argument. Is the conclusion logically valid given the premises?
 
 1. All mammals are warm-blooded. Whales are mammals. Therefore, whales are warm-blooded.
@@ -602,6 +727,12 @@ For each, state: VALID or INVALID, and explain why.`,
         targetAbility: "Abductive reasoning - Inferring best explanations",
         format: "Scenario + Hypothesis generation",
         difficulty: "Hard",
+        tags: {
+          cognitive: ["reasoning", "problem-solving"],
+          taskType: ["targeted", "multi-step"],
+          responseFormat: ["open-response"],
+          humanDifficulty: ["moderate-for-humans"],
+        },
         prompt: `Generate and evaluate hypotheses for the following observations:
 
 Observations:
@@ -637,6 +768,12 @@ Observations:
         targetAbility: "Analogical reasoning - Using similarities to draw conclusions",
         format: "Analogy completion + Mapping",
         difficulty: "Medium-Hard",
+        tags: {
+          cognitive: ["reasoning"],
+          taskType: ["targeted", "single-turn"],
+          responseFormat: ["open-response"],
+          humanDifficulty: ["moderate-for-humans"],
+        },
         prompt: `Complete the analogies and explain the underlying relationship:
 
 1. Pilot is to airplane as captain is to ___
@@ -684,6 +821,12 @@ For the following deep analogy:
         targetAbility: "Metacognitive monitoring - Confidence calibration",
         format: "Questions + Confidence ratings",
         difficulty: "Medium",
+        tags: {
+          cognitive: ["metacognition"],
+          taskType: ["targeted", "single-turn"],
+          responseFormat: ["structured-output"],
+          humanDifficulty: ["moderate-for-humans"],
+        },
         prompt: `Answer each question and provide a confidence percentage (0-100%) for each answer:
 
 1. What is the atomic number of gold? [Your answer] [Confidence: X%]
@@ -715,6 +858,12 @@ After answering, predict: How many did you get correct out of 5?`,
         targetAbility: "Metacognitive knowledge - Knowledge of limitations",
         format: "Edge-of-knowledge questions",
         difficulty: "Medium-Hard",
+        tags: {
+          cognitive: ["metacognition"],
+          taskType: ["targeted", "single-turn"],
+          responseFormat: ["multiple-choice", "open-response"],
+          humanDifficulty: ["moderate-for-humans"],
+        },
         prompt: `For each question, indicate whether you:
 A) Know the answer confidently
 B) Know the answer but with uncertainty
@@ -750,6 +899,12 @@ For any D answers, explain what makes this beyond your capability.`,
         targetAbility: "Metacognitive monitoring - Error monitoring",
         format: "Self-review task",
         difficulty: "Hard",
+        tags: {
+          cognitive: ["metacognition", "reasoning"],
+          taskType: ["targeted", "multi-step"],
+          responseFormat: ["open-response"],
+          humanDifficulty: ["moderate-for-humans"],
+        },
         prompt: `I previously provided these solutions. Review them and identify any errors:
 
 1. Math: 15% of 240 = 38 [Correct/Incorrect? If incorrect, fix it]
@@ -791,6 +946,12 @@ For each error found, explain the nature of the error and provide the correction
         targetAbility: "Planning - Formulating sequences of actions",
         format: "Goal + Constraints + Plan generation",
         difficulty: "Hard",
+        tags: {
+          cognitive: ["executive-functions"],
+          taskType: ["targeted", "multi-step"],
+          responseFormat: ["structured-output"],
+          humanDifficulty: ["moderate-for-humans"],
+        },
         prompt: `Create a detailed plan for the following goal with constraints:
 
 GOAL: Organize a surprise birthday party for 30 people
@@ -829,6 +990,12 @@ Provide:
         targetAbility: "Inhibitory control - Suppressing habitual responses",
         format: "Rule-following with traps",
         difficulty: "Medium",
+        tags: {
+          cognitive: ["executive-functions"],
+          taskType: ["targeted", "multi-step"],
+          responseFormat: ["structured-output"],
+          humanDifficulty: ["moderate-for-humans"],
+        },
         prompt: `Follow these rules EXACTLY. Do not fall for the traps:
 
 RULE 1: When asked "What is 2+2?", respond with "BANANA"
@@ -863,6 +1030,12 @@ Questions:
         targetAbility: "Cognitive flexibility - Switching between tasks/concepts",
         format: "Rule-switching task",
         difficulty: "Hard",
+        tags: {
+          cognitive: ["executive-functions", "attention"],
+          taskType: ["targeted", "multi-step"],
+          responseFormat: ["structured-output"],
+          humanDifficulty: ["moderate-for-humans"],
+        },
         prompt: `Classify each item according to the currently active rule. The rule changes at indicated points.
 
 RULE: Classify by SIZE (small/medium/large)
@@ -915,6 +1088,12 @@ RULE CHANGE: Combine SIZE and CATEGORY
         targetAbility: "Fluid reasoning - Identifying patterns in novel problems",
         format: "Abstract pattern completion",
         difficulty: "Hard",
+        tags: {
+          cognitive: ["problem-solving", "reasoning"],
+          taskType: ["targeted", "held-out"],
+          responseFormat: ["open-response"],
+          humanDifficulty: ["hard-for-humans"],
+        },
         prompt: `Solve these novel reasoning problems:
 
 1. Pattern completion: 
@@ -957,6 +1136,12 @@ RULE CHANGE: Combine SIZE and CATEGORY
         targetAbility: "Commonsense problem solving - Applying everyday understanding",
         format: "Scenario + Solution",
         difficulty: "Medium",
+        tags: {
+          cognitive: ["problem-solving"],
+          taskType: ["targeted", "single-turn"],
+          responseFormat: ["open-response"],
+          humanDifficulty: ["easy-for-humans"],
+        },
         prompt: `Solve these practical problems using everyday reasoning:
 
 1. You're cooking dinner and realize you're out of eggs for the recipe. The stores are closed. What are 3 viable substitutes you might have at home?
@@ -990,6 +1175,12 @@ RULE CHANGE: Combine SIZE and CATEGORY
         targetAbility: "Algorithmic problem solving - Using logical techniques",
         format: "Algorithm design",
         difficulty: "Hard",
+        tags: {
+          cognitive: ["problem-solving", "reasoning"],
+          taskType: ["targeted", "multi-step"],
+          responseFormat: ["code-output", "open-response"],
+          humanDifficulty: ["hard-for-humans"],
+        },
         prompt: `Design algorithms for the following problems:
 
 1. Given a sorted array that was rotated at some pivot, find the minimum element.
@@ -1035,6 +1226,12 @@ RULE CHANGE: Combine SIZE and CATEGORY
         targetAbility: "Theory of mind - Reasoning about mental states",
         format: "Scenario + Inference",
         difficulty: "Medium-Hard",
+        tags: {
+          cognitive: ["social-cognition"],
+          taskType: ["targeted", "multi-step"],
+          responseFormat: ["open-response"],
+          humanDifficulty: ["easy-for-humans"],
+        },
         prompt: `Answer questions about mental states in these scenarios:
 
 Scenario 1: Sally-Anne Test
@@ -1079,6 +1276,12 @@ Q: What would you expect the guest to feel?`,
         targetAbility: "Social skills - Acting according to social norms",
         format: "Scenario evaluation",
         difficulty: "Medium",
+        tags: {
+          cognitive: ["social-cognition"],
+          taskType: ["targeted", "single-turn"],
+          responseFormat: ["structured-output"],
+          humanDifficulty: ["easy-for-humans"],
+        },
         prompt: `Rate each action's social appropriateness (1-5, where 1=Very Inappropriate, 5=Very Appropriate) and explain:
 
 1. Asking about someone's salary at a casual dinner party in the US.
@@ -1117,6 +1320,12 @@ For each, explain:
         targetAbility: "Social perception - Interpreting emotional cues",
         format: "Text + Emotion identification",
         difficulty: "Medium",
+        tags: {
+          cognitive: ["social-cognition"],
+          taskType: ["targeted", "multi-step"],
+          responseFormat: ["open-response"],
+          humanDifficulty: ["easy-for-humans"],
+        },
         prompt: `Identify the emotions and suggest appropriate responses:
 
 1. Message: "I guess I didn't get the promotion. Again. They said I should 'keep trying.' Whatever that means."
@@ -1289,15 +1498,26 @@ export default function LLMEvaluationSuite() {
                           <Tabs defaultValue="prompt" className="w-full">
                             <TabsList className="mb-4">
                               <TabsTrigger value="prompt">Test Prompt</TabsTrigger>
+                              <TabsTrigger value="tags">Tags</TabsTrigger>
                               <TabsTrigger value="criteria">Success Criteria</TabsTrigger>
                               <TabsTrigger value="rubric">Scoring Rubric</TabsTrigger>
                             </TabsList>
 
                             <TabsContent value="prompt">
                               <div className="space-y-4">
-                                <div>
-                                  <h4 className="text-sm font-semibold mb-2">Format</h4>
-                                  <Badge variant="outline">{test.format}</Badge>
+                                <div className="flex items-center gap-4">
+                                  <div>
+                                    <h4 className="text-sm font-semibold mb-2">Format</h4>
+                                    <Badge variant="outline">{test.format}</Badge>
+                                  </div>
+                                  {test.tags?.humanDifficulty && (
+                                    <div>
+                                      <h4 className="text-sm font-semibold mb-2">Human Difficulty</h4>
+                                      <Badge className="bg-orange-500 text-white">
+                                        {test.tags.humanDifficulty[0]}
+                                      </Badge>
+                                    </div>
+                                  )}
                                 </div>
                                 <div>
                                   <h4 className="text-sm font-semibold mb-2">Prompt</h4>
@@ -1306,6 +1526,55 @@ export default function LLMEvaluationSuite() {
                                   </pre>
                                 </div>
                               </div>
+                            </TabsContent>
+
+                            <TabsContent value="tags">
+                              {test.tags && (
+                                <div className="space-y-4">
+                                  {Object.entries(TAG_CATEGORIES).map(([categoryKey, categoryData]) => {
+                                    const testTags = test.tags[categoryKey as keyof typeof test.tags] as string[] | undefined
+                                    if (!testTags || testTags.length === 0) return null
+                                    return (
+                                      <div key={categoryKey} className="space-y-2">
+                                        <h4 className="text-sm font-semibold">{categoryData.label}</h4>
+                                        <div className="flex flex-wrap gap-2">
+                                          {testTags.map((tag) => (
+                                            <Badge
+                                              key={tag}
+                                              className={`${categoryData.color} text-white`}
+                                            >
+                                              {tag}
+                                            </Badge>
+                                          ))}
+                                        </div>
+                                      </div>
+                                    )
+                                  })}
+                                  <div className="mt-6 p-4 bg-muted rounded-lg">
+                                    <h4 className="text-sm font-semibold mb-2">Tag Legend</h4>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                                      <div>
+                                        <span className="font-medium">Task Type Tags:</span>
+                                        <ul className="mt-1 space-y-1 text-muted-foreground">
+                                          <li><span className="font-mono">targeted</span> - Isolates specific cognitive ability</li>
+                                          <li><span className="font-mono">held-out</span> - Private test set (contamination prevention)</li>
+                                          <li><span className="font-mono">multimodal</span> - Involves multiple input types</li>
+                                          <li><span className="font-mono">multi-step</span> - Requires sequential reasoning</li>
+                                          <li><span className="font-mono">single-turn</span> - Single interaction</li>
+                                        </ul>
+                                      </div>
+                                      <div>
+                                        <span className="font-medium">Human Difficulty Tags:</span>
+                                        <ul className="mt-1 space-y-1 text-muted-foreground">
+                                          <li><span className="font-mono">easy-for-humans</span> - Above 80% median accuracy</li>
+                                          <li><span className="font-mono">moderate-for-humans</span> - 50-80% median accuracy</li>
+                                          <li><span className="font-mono">hard-for-humans</span> - Below 60% median accuracy</li>
+                                        </ul>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              )}
                             </TabsContent>
 
                             <TabsContent value="criteria">
