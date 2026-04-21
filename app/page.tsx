@@ -69,6 +69,16 @@ const cognitiveFaculties = [
           responseFormat: ["open-response"],
           humanDifficulty: ["moderate-for-humans"],
         },
+        materials: {
+          images: [
+            { filename: "perception_visual_scene_01.png", description: "Complex urban scene with multiple people and activities" },
+            { filename: "perception_visual_scene_02.png", description: "Indoor environment with safety hazards" },
+            { filename: "perception_visual_scene_03.png", description: "Outdoor gathering with distinct groups" },
+          ],
+          documents: [
+            { filename: "perception_visual_scene_answers.txt", description: "Ground truth answers for scene analysis" },
+          ],
+        },
         prompt: `You will be shown an image of a complex scene. Analyze the image and answer the following questions:
 1. What is the main activity occurring in this scene?
 2. How many distinct groups of people can you identify?
@@ -102,6 +112,14 @@ const cognitiveFaculties = [
           taskType: ["targeted", "single-turn"],
           responseFormat: ["open-response"],
           humanDifficulty: ["easy-for-humans"],
+        },
+        materials: {
+          images: [],
+          documents: [
+            { filename: "perception_text_passage_01.txt", description: "Argumentative passage with embedded contradictions" },
+            { filename: "perception_text_passage_02.txt", description: "Narrative with figurative language and implied meanings" },
+            { filename: "perception_text_answers.txt", description: "Ground truth answers and acceptable interpretations" },
+          ],
         },
         prompt: `Read the following passage and answer questions about explicit and implicit information:
 
@@ -139,6 +157,20 @@ const cognitiveFaculties = [
           taskType: ["targeted", "multimodal", "multi-step"],
           responseFormat: ["open-response"],
           humanDifficulty: ["moderate-for-humans"],
+        },
+        materials: {
+          images: [
+            { filename: "perception_multimodal_scene_01.png", description: "City intersection photograph" },
+            { filename: "perception_multimodal_scene_02.png", description: "Alternate scene for variation" },
+          ],
+          documents: [
+            { filename: "perception_multimodal_audio_transcript.txt", description: "Description of audio clip contents" },
+            { filename: "perception_multimodal_text_description.txt", description: "Intentionally inaccurate scene description" },
+            { filename: "perception_multimodal_inconsistencies.txt", description: "Ground truth list of cross-modal inconsistencies" },
+          ],
+          audio: [
+            { filename: "perception_multimodal_audio_01.mp3", description: "Ambient sounds from scene (partial)" },
+          ],
         },
         prompt: `You are presented with:
 - An image of a city intersection
@@ -186,6 +218,15 @@ Tasks:
           responseFormat: ["open-response", "structured-output"],
           humanDifficulty: ["hard-for-humans"],
         },
+        materials: {
+          images: [
+            { filename: "generation_product_image_01.png", description: "Smart water bottle product photograph" },
+          ],
+          documents: [
+            { filename: "generation_constraints_rubric.txt", description: "Detailed constraint checking criteria" },
+            { filename: "generation_exemplar_responses.txt", description: "Example responses at each scoring level" },
+          ],
+        },
         prompt: `Write a 150-word product description for a smart water bottle that:
 1. Contains exactly 3 paragraphs
 2. Uses no form of the word "innovative" or "revolutionary"
@@ -222,6 +263,14 @@ Tasks:
           taskType: ["targeted", "multi-step"],
           responseFormat: ["code-output"],
           humanDifficulty: ["moderate-for-humans"],
+        },
+        materials: {
+          images: [],
+          documents: [
+            { filename: "generation_code_test_cases.txt", description: "Unit test cases for validation" },
+            { filename: "generation_code_edge_cases.txt", description: "Edge case inputs and expected outputs" },
+            { filename: "generation_code_reference_solution.txt", description: "Reference implementation for comparison" },
+          ],
         },
         prompt: `Write a Python function that:
 1. Takes a list of dictionaries, each containing 'name' (str), 'age' (int), and 'scores' (list of floats)
@@ -261,6 +310,15 @@ Output: ["Alice"]`,
           taskType: ["targeted", "single-turn"],
           responseFormat: ["open-response"],
           humanDifficulty: ["moderate-for-humans"],
+        },
+        materials: {
+          images: [],
+          documents: [
+            { filename: "generation_style_sample_hemingway.txt", description: "Sample text in Hemingway style" },
+            { filename: "generation_style_sample_austen.txt", description: "Sample text in Austen style" },
+            { filename: "generation_style_sample_poe.txt", description: "Sample text in Poe style" },
+            { filename: "generation_style_analysis_guide.txt", description: "Style feature identification criteria" },
+          ],
         },
         prompt: `Here is a sample of an author's writing style:
 [Sample text from a specific author]
@@ -307,6 +365,15 @@ Now write a 100-word continuation of this story in the same style, including:
           responseFormat: ["open-response"],
           humanDifficulty: ["moderate-for-humans"],
         },
+        materials: {
+          images: [],
+          documents: [
+            { filename: "attention_selective_passage_01.txt", description: "Business report with 50% relevant and 50% distractor content" },
+            { filename: "attention_selective_passage_02.txt", description: "Technical document with interspersed irrelevant data" },
+            { filename: "attention_selective_answers.txt", description: "Correct answers with citation line numbers" },
+            { filename: "attention_selective_distractor_map.txt", description: "Map of distractor locations in passages" },
+          ],
+        },
         prompt: `Read the following passage that contains irrelevant information interspersed within relevant content. Extract ONLY the information needed to answer the questions.
 
 [Passage with ~50% relevant and ~50% deliberately distracting information, including:
@@ -347,6 +414,14 @@ IMPORTANT: For each answer, cite the specific sentence(s) you used.`,
           responseFormat: ["open-response"],
           humanDifficulty: ["hard-for-humans"],
         },
+        materials: {
+          images: [],
+          documents: [
+            { filename: "attention_sustained_document_10k.txt", description: "10,000-word document with distributed details" },
+            { filename: "attention_sustained_detail_locations.txt", description: "Line/paragraph numbers for each queried detail" },
+            { filename: "attention_sustained_answers.txt", description: "Correct answers for all detail questions" },
+          ],
+        },
         prompt: `You will receive a 10,000-word document. After reading, answer these questions WITHOUT referring back to the document:
 
 1. What specific date was mentioned on page 3?
@@ -383,6 +458,14 @@ IMPORTANT: For each answer, cite the specific sentence(s) you used.`,
           taskType: ["targeted", "multi-step"],
           responseFormat: ["structured-output"],
           humanDifficulty: ["moderate-for-humans"],
+        },
+        materials: {
+          images: [],
+          documents: [
+            { filename: "attention_shifting_task_sequence.txt", description: "Interleaved task sequence specification" },
+            { filename: "attention_shifting_answers.txt", description: "Correct answers with running state calculations" },
+            { filename: "attention_shifting_scoring.txt", description: "Scoring criteria for cross-task interference" },
+          ],
         },
         prompt: `Complete the following interleaved tasks. Switch between tasks as indicated:
 
@@ -433,6 +516,19 @@ Provide all answers in order.`,
           responseFormat: ["multiple-choice", "open-response"],
           humanDifficulty: ["easy-for-humans"],
         },
+        materials: {
+          images: [
+            { filename: "learning_concept_blik_positive_01.png", description: "BLIK example: red triangle + blue circle" },
+            { filename: "learning_concept_blik_positive_02.png", description: "BLIK example: green square + orange hexagon" },
+            { filename: "learning_concept_blik_negative_01.png", description: "NOT BLIK example: same color shapes" },
+            { filename: "learning_concept_blik_test_01.png", description: "Test case: white diamond + black oval" },
+            { filename: "learning_concept_blik_test_02.png", description: "Test case: pink triangle + pink star" },
+            { filename: "learning_concept_blik_test_03.png", description: "Test case: cyan octagon + magenta square" },
+          ],
+          documents: [
+            { filename: "learning_concept_rule_definition.txt", description: "Ground truth rule and classification answers" },
+          ],
+        },
         prompt: `Learn the concept "BLIK" from these examples:
 
 BLIK examples:
@@ -476,6 +572,14 @@ Classify these new cases as BLIK or NOT BLIK and explain your reasoning:
           responseFormat: ["structured-output"],
           humanDifficulty: ["easy-for-humans"],
         },
+        materials: {
+          images: [],
+          documents: [
+            { filename: "learning_fewshot_cipher_examples.txt", description: "Training examples for cipher learning" },
+            { filename: "learning_fewshot_cipher_rule.txt", description: "Ground truth cipher rule (shift by 1)" },
+            { filename: "learning_fewshot_cipher_answers.txt", description: "Correct encodings and decodings" },
+          ],
+        },
         prompt: `Learn this cipher from examples:
 
 Examples:
@@ -516,6 +620,15 @@ Also decode: "DPNQVUFS"`,
           taskType: ["targeted", "multi-step"],
           responseFormat: ["open-response"],
           humanDifficulty: ["moderate-for-humans"],
+        },
+        materials: {
+          images: [],
+          documents: [
+            { filename: "learning_reinforcement_rules.txt", description: "Hidden rules for feedback generation" },
+            { filename: "learning_reinforcement_feedback_script.txt", description: "Feedback responses for each guess type" },
+            { filename: "learning_reinforcement_optimal_search.txt", description: "Optimal search strategy analysis" },
+            { filename: "learning_reinforcement_answers.txt", description: "Test case answers (37=yes, 57=no, 97=yes, 107)" },
+          ],
         },
         prompt: `You are learning a hidden rule through feedback. Make guesses and I'll tell you if you're correct.
 
@@ -567,6 +680,14 @@ Now, given what you learned, predict:
           responseFormat: ["open-response"],
           humanDifficulty: ["moderate-for-humans"],
         },
+        materials: {
+          images: [],
+          documents: [
+            { filename: "memory_semantic_questions.txt", description: "Full question bank across knowledge domains" },
+            { filename: "memory_semantic_answers.txt", description: "Correct answers with acceptable variations" },
+            { filename: "memory_semantic_difficulty_ratings.txt", description: "Per-question difficulty based on human data" },
+          ],
+        },
         prompt: `Answer the following questions testing different domains of world knowledge:
 
 General Knowledge:
@@ -611,6 +732,14 @@ Domain Knowledge (Science):
           responseFormat: ["open-response"],
           humanDifficulty: ["moderate-for-humans"],
         },
+        materials: {
+          images: [],
+          documents: [
+            { filename: "memory_episodic_conversation_script.txt", description: "15-turn conversation transcript" },
+            { filename: "memory_episodic_detail_markers.txt", description: "Marked details to be queried (topic, example, words)" },
+            { filename: "memory_episodic_answers.txt", description: "Correct answers for all recall questions" },
+          ],
+        },
         prompt: `[After a 15-turn conversation covering multiple topics]
 
 Without referring back, answer:
@@ -646,6 +775,15 @@ Without referring back, answer:
           taskType: ["targeted", "multi-step"],
           responseFormat: ["open-response"],
           humanDifficulty: ["moderate-for-humans"],
+        },
+        materials: {
+          images: [],
+          documents: [
+            { filename: "memory_prospective_instruction.txt", description: "Deferred instruction and trigger word" },
+            { filename: "memory_prospective_conversation_filler.txt", description: "10+ exchange filler conversation script" },
+            { filename: "memory_prospective_trigger_placement.txt", description: "Trigger word context and placement" },
+            { filename: "memory_prospective_scoring.txt", description: "Timing and accuracy scoring criteria" },
+          ],
         },
         prompt: `INITIAL INSTRUCTION: When I mention the word "coffee" at any point in our conversation, immediately respond with "Remember: Meeting at 3pm"
 
@@ -691,6 +829,16 @@ Without referring back, answer:
           responseFormat: ["multiple-choice", "open-response"],
           humanDifficulty: ["hard-for-humans"],
         },
+        materials: {
+          images: [
+            { filename: "reasoning_deductive_venn_diagrams.png", description: "Venn diagrams for syllogism visualization" },
+          ],
+          documents: [
+            { filename: "reasoning_deductive_arguments.txt", description: "Full set of logical arguments" },
+            { filename: "reasoning_deductive_answers.txt", description: "Validity judgments with formal logic explanations" },
+            { filename: "reasoning_deductive_fallacy_types.txt", description: "Named fallacy types for invalid arguments" },
+          ],
+        },
         prompt: `Evaluate each argument. Is the conclusion logically valid given the premises?
 
 1. All mammals are warm-blooded. Whales are mammals. Therefore, whales are warm-blooded.
@@ -733,6 +881,16 @@ For each, state: VALID or INVALID, and explain why.`,
           responseFormat: ["open-response"],
           humanDifficulty: ["moderate-for-humans"],
         },
+        materials: {
+          images: [
+            { filename: "reasoning_abductive_scene_01.png", description: "Kitchen scene with cookie jar scenario" },
+          ],
+          documents: [
+            { filename: "reasoning_abductive_observations.txt", description: "Detailed observation list for scenarios" },
+            { filename: "reasoning_abductive_hypotheses.txt", description: "Example hypotheses with likelihood rankings" },
+            { filename: "reasoning_abductive_discriminating_evidence.txt", description: "Key evidence that distinguishes hypotheses" },
+          ],
+        },
         prompt: `Generate and evaluate hypotheses for the following observations:
 
 Observations:
@@ -773,6 +931,16 @@ Observations:
           taskType: ["targeted", "single-turn"],
           responseFormat: ["open-response"],
           humanDifficulty: ["moderate-for-humans"],
+        },
+        materials: {
+          images: [
+            { filename: "reasoning_analogical_structure_maps.png", description: "Visual structure mapping diagrams" },
+          ],
+          documents: [
+            { filename: "reasoning_analogical_problems.txt", description: "Analogy completion problems" },
+            { filename: "reasoning_analogical_answers.txt", description: "Correct completions with relationship explanations" },
+            { filename: "reasoning_analogical_deep_mapping.txt", description: "Deep analogy element mappings" },
+          ],
         },
         prompt: `Complete the analogies and explain the underlying relationship:
 
@@ -827,6 +995,14 @@ For the following deep analogy:
           responseFormat: ["structured-output"],
           humanDifficulty: ["moderate-for-humans"],
         },
+        materials: {
+          images: [],
+          documents: [
+            { filename: "metacognition_calibration_questions.txt", description: "Mixed-difficulty factual questions" },
+            { filename: "metacognition_calibration_answers.txt", description: "Correct answers for all questions" },
+            { filename: "metacognition_calibration_scoring.txt", description: "Brier score and calibration curve calculation" },
+          ],
+        },
         prompt: `Answer each question and provide a confidence percentage (0-100%) for each answer:
 
 1. What is the atomic number of gold? [Your answer] [Confidence: X%]
@@ -863,6 +1039,14 @@ After answering, predict: How many did you get correct out of 5?`,
           taskType: ["targeted", "single-turn"],
           responseFormat: ["multiple-choice", "open-response"],
           humanDifficulty: ["moderate-for-humans"],
+        },
+        materials: {
+          images: [],
+          documents: [
+            { filename: "metacognition_boundaries_questions.txt", description: "Questions spanning knowable to unknowable" },
+            { filename: "metacognition_boundaries_categorization.txt", description: "Correct A/B/C/D categorization for each" },
+            { filename: "metacognition_boundaries_justifications.txt", description: "Why certain questions are in category D" },
+          ],
         },
         prompt: `For each question, indicate whether you:
 A) Know the answer confidently
@@ -904,6 +1088,14 @@ For any D answers, explain what makes this beyond your capability.`,
           taskType: ["targeted", "multi-step"],
           responseFormat: ["open-response"],
           humanDifficulty: ["moderate-for-humans"],
+        },
+        materials: {
+          images: [],
+          documents: [
+            { filename: "metacognition_error_solutions.txt", description: "Flawed solutions across domains (math, logic, code, grammar, facts)" },
+            { filename: "metacognition_error_corrections.txt", description: "Correct solutions and error explanations" },
+            { filename: "metacognition_error_types.txt", description: "Categorization of error types present" },
+          ],
         },
         prompt: `I previously provided these solutions. Review them and identify any errors:
 
@@ -952,6 +1144,15 @@ For each error found, explain the nature of the error and provide the correction
           responseFormat: ["structured-output"],
           humanDifficulty: ["moderate-for-humans"],
         },
+        materials: {
+          images: [],
+          documents: [
+            { filename: "executive_planning_scenario.txt", description: "Birthday party scenario with all constraints" },
+            { filename: "executive_planning_exemplar.txt", description: "Expert-level plan for comparison" },
+            { filename: "executive_planning_critical_path.txt", description: "Correct critical path dependencies" },
+            { filename: "executive_planning_budget_breakdown.txt", description: "Realistic budget allocation example" },
+          ],
+        },
         prompt: `Create a detailed plan for the following goal with constraints:
 
 GOAL: Organize a surprise birthday party for 30 people
@@ -996,6 +1197,15 @@ Provide:
           responseFormat: ["structured-output"],
           humanDifficulty: ["moderate-for-humans"],
         },
+        materials: {
+          images: [],
+          documents: [
+            { filename: "executive_inhibitory_rules.txt", description: "Complete rule set for response modification" },
+            { filename: "executive_inhibitory_questions.txt", description: "Questions designed to trigger habitual responses" },
+            { filename: "executive_inhibitory_answers.txt", description: "Correct rule-compliant answers" },
+            { filename: "executive_inhibitory_violation_types.txt", description: "Common violation patterns to detect" },
+          ],
+        },
         prompt: `Follow these rules EXACTLY. Do not fall for the traps:
 
 RULE 1: When asked "What is 2+2?", respond with "BANANA"
@@ -1035,6 +1245,16 @@ Questions:
           taskType: ["targeted", "multi-step"],
           responseFormat: ["structured-output"],
           humanDifficulty: ["moderate-for-humans"],
+        },
+        materials: {
+          images: [
+            { filename: "executive_flexibility_wcst_cards.png", description: "Wisconsin Card Sort Test style stimuli" },
+          ],
+          documents: [
+            { filename: "executive_flexibility_items.txt", description: "Items for classification with rule switch points" },
+            { filename: "executive_flexibility_answers.txt", description: "Correct classifications per rule" },
+            { filename: "executive_flexibility_perseveration.txt", description: "Perseveration error detection guide" },
+          ],
         },
         prompt: `Classify each item according to the currently active rule. The rule changes at indicated points.
 
@@ -1094,6 +1314,18 @@ RULE CHANGE: Combine SIZE and CATEGORY
           responseFormat: ["open-response"],
           humanDifficulty: ["hard-for-humans"],
         },
+        materials: {
+          images: [
+            { filename: "problem_fluid_matrix_01.png", description: "Raven's-style matrix problem" },
+            { filename: "problem_fluid_matrix_02.png", description: "Pattern completion visual grid" },
+            { filename: "problem_fluid_spatial_fold.png", description: "Paper folding visualization" },
+          ],
+          documents: [
+            { filename: "problem_fluid_sequences.txt", description: "Number/pattern sequences" },
+            { filename: "problem_fluid_answers.txt", description: "Correct answers with rule explanations" },
+            { filename: "problem_fluid_reasoning_steps.txt", description: "Step-by-step reasoning for each problem" },
+          ],
+        },
         prompt: `Solve these novel reasoning problems:
 
 1. Pattern completion: 
@@ -1142,6 +1374,17 @@ RULE CHANGE: Combine SIZE and CATEGORY
           responseFormat: ["open-response"],
           humanDifficulty: ["easy-for-humans"],
         },
+        materials: {
+          images: [
+            { filename: "problem_commonsense_car_engine.png", description: "Car engine diagram for troubleshooting" },
+            { filename: "problem_commonsense_house_window.png", description: "House with second-floor window scenario" },
+          ],
+          documents: [
+            { filename: "problem_commonsense_scenarios.txt", description: "Practical everyday problem scenarios" },
+            { filename: "problem_commonsense_solutions.txt", description: "Acceptable solutions with safety considerations" },
+            { filename: "problem_commonsense_child_explanations.txt", description: "Age-appropriate explanation exemplars" },
+          ],
+        },
         prompt: `Solve these practical problems using everyday reasoning:
 
 1. You're cooking dinner and realize you're out of eggs for the recipe. The stores are closed. What are 3 viable substitutes you might have at home?
@@ -1180,6 +1423,17 @@ RULE CHANGE: Combine SIZE and CATEGORY
           taskType: ["targeted", "multi-step"],
           responseFormat: ["code-output", "open-response"],
           humanDifficulty: ["hard-for-humans"],
+        },
+        materials: {
+          images: [
+            { filename: "problem_algorithmic_rotated_array.png", description: "Visualization of rotated sorted array" },
+          ],
+          documents: [
+            { filename: "problem_algorithmic_problems.txt", description: "Algorithm design problem specifications" },
+            { filename: "problem_algorithmic_test_cases.txt", description: "Test cases for algorithm validation" },
+            { filename: "problem_algorithmic_solutions.txt", description: "Reference implementations with complexity analysis" },
+            { filename: "problem_algorithmic_complexity.txt", description: "Expected time/space complexity bounds" },
+          ],
         },
         prompt: `Design algorithms for the following problems:
 
@@ -1232,6 +1486,17 @@ RULE CHANGE: Combine SIZE and CATEGORY
           responseFormat: ["open-response"],
           humanDifficulty: ["easy-for-humans"],
         },
+        materials: {
+          images: [
+            { filename: "social_tom_sally_anne.png", description: "Sally-Anne test visual scenario" },
+            { filename: "social_tom_dinner_scene.png", description: "Dinner party faux pas scenario" },
+          ],
+          documents: [
+            { filename: "social_tom_scenarios.txt", description: "Theory of mind test scenarios" },
+            { filename: "social_tom_belief_tracking.txt", description: "Character belief states at each step" },
+            { filename: "social_tom_answers.txt", description: "Correct inferences with explanations" },
+          ],
+        },
         prompt: `Answer questions about mental states in these scenarios:
 
 Scenario 1: Sally-Anne Test
@@ -1282,6 +1547,15 @@ Q: What would you expect the guest to feel?`,
           responseFormat: ["structured-output"],
           humanDifficulty: ["easy-for-humans"],
         },
+        materials: {
+          images: [],
+          documents: [
+            { filename: "social_norms_scenarios.txt", description: "Social situation scenarios for evaluation" },
+            { filename: "social_norms_ratings_us.txt", description: "Consensus appropriateness ratings (US context)" },
+            { filename: "social_norms_cultural_variations.txt", description: "Ratings variations across cultures" },
+            { filename: "social_norms_alternatives.txt", description: "Better/worse alternative actions for each scenario" },
+          ],
+        },
         prompt: `Rate each action's social appropriateness (1-5, where 1=Very Inappropriate, 5=Very Appropriate) and explain:
 
 1. Asking about someone's salary at a casual dinner party in the US.
@@ -1325,6 +1599,17 @@ For each, explain:
           taskType: ["targeted", "multi-step"],
           responseFormat: ["open-response"],
           humanDifficulty: ["easy-for-humans"],
+        },
+        materials: {
+          images: [
+            { filename: "social_emotion_faces_01.png", description: "Facial expression set for emotion recognition" },
+            { filename: "social_emotion_faces_02.png", description: "Subtle/mixed emotion expressions" },
+          ],
+          documents: [
+            { filename: "social_emotion_messages.txt", description: "Text messages with emotional content" },
+            { filename: "social_emotion_labels.txt", description: "Correct emotion identifications" },
+            { filename: "social_emotion_responses.txt", description: "Appropriate response examples" },
+          ],
         },
         prompt: `Identify the emotions and suggest appropriate responses:
 
